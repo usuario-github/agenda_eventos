@@ -35,3 +35,33 @@ class Evento(models.Model):
 
     def __str__(self):
         return self.titulo
+
+    @property
+    def lugares_libres(self):
+        return max(self.cupo - self.inscripciones.count(), 0)
+
+
+class Inscripcion(models.Model):
+    evento = models.ForeignKey(
+        Evento,
+        on_delete=models.CASCADE,
+        related_name="inscripciones",
+    )
+    nombre = models.CharField(max_length=120)
+    correo = models.EmailField()
+    celular = models.CharField(max_length=20, blank=True)
+    creado = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-creado"]
+        verbose_name = "inscripción"
+        verbose_name_plural = "inscripciones"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["evento", "correo"],
+                name="una_inscripcion_por_correo",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.nombre} · {self.evento}"

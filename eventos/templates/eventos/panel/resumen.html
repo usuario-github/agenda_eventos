@@ -9,12 +9,12 @@
     <div class="card">
       <div class="card-body d-flex align-items-center justify-content-between gap-2">
         <div>
-          <h5 class="text-muted fs-13 fw-bold text-uppercase">Eventos</h5>
+          <h5 class="text-muted font-size-13 fw-bold text-uppercase">Eventos</h5>
           <h3 class="my-2 fw-bold">{{ total }}</h3>
           <p class="mb-0 text-muted">En total</p>
         </div>
         <div class="avatar-lg flex-shrink-0">
-          <span class="avatar-title bg-primary-subtle text-primary rounded-circle fs-28"><i class="ri-calendar-event-line"></i></span>
+          <span class="avatar-title bg-primary-subtle text-primary rounded-circle font-size-24"><i class="bx bx-calendar-event"></i></span>
         </div>
       </div>
     </div>
@@ -23,12 +23,12 @@
     <div class="card">
       <div class="card-body d-flex align-items-center justify-content-between gap-2">
         <div>
-          <h5 class="text-muted fs-13 fw-bold text-uppercase">Publicados</h5>
+          <h5 class="text-muted font-size-13 fw-bold text-uppercase">Publicados</h5>
           <h3 class="my-2 fw-bold">{{ publicados }}</h3>
           <p class="mb-0 text-muted">Visibles en el sitio</p>
         </div>
         <div class="avatar-lg flex-shrink-0">
-          <span class="avatar-title bg-success-subtle text-success rounded-circle fs-28"><i class="ri-eye-line"></i></span>
+          <span class="avatar-title bg-success-subtle text-success rounded-circle font-size-24"><i class="bx bx-show"></i></span>
         </div>
       </div>
     </div>
@@ -37,12 +37,12 @@
     <div class="card">
       <div class="card-body d-flex align-items-center justify-content-between gap-2">
         <div>
-          <h5 class="text-muted fs-13 fw-bold text-uppercase">Ocultos</h5>
-          <h3 class="my-2 fw-bold">{{ ocultos }}</h3>
-          <p class="mb-0 text-muted">Borradores</p>
+          <h5 class="text-muted font-size-13 fw-bold text-uppercase">Inscritos</h5>
+          <h3 class="my-2 fw-bold">{{ inscritos }}</h3>
+          <p class="mb-0 text-muted">En todos los eventos</p>
         </div>
         <div class="avatar-lg flex-shrink-0">
-          <span class="avatar-title bg-secondary-subtle text-secondary rounded-circle fs-28"><i class="ri-eye-off-line"></i></span>
+          <span class="avatar-title bg-info-subtle text-info rounded-circle font-size-24"><i class="bx bx-group"></i></span>
         </div>
       </div>
     </div>
@@ -51,12 +51,12 @@
     <div class="card">
       <div class="card-body d-flex align-items-center justify-content-between gap-2">
         <div>
-          <h5 class="text-muted fs-13 fw-bold text-uppercase">Por venir</h5>
+          <h5 class="text-muted font-size-13 fw-bold text-uppercase">Por venir</h5>
           <h3 class="my-2 fw-bold">{{ por_venir }}</h3>
           <p class="mb-0 text-muted">Desde hoy</p>
         </div>
         <div class="avatar-lg flex-shrink-0">
-          <span class="avatar-title bg-warning-subtle text-warning rounded-circle fs-28"><i class="ri-time-line"></i></span>
+          <span class="avatar-title bg-warning-subtle text-warning rounded-circle font-size-24"><i class="bx bx-time"></i></span>
         </div>
       </div>
     </div>
@@ -79,7 +79,10 @@
                 <a href="{% url 'panel:editar' evento.pk %}" class="fw-semibold">{{ evento.titulo }}</a>
                 <div class="text-muted small">{{ evento.categoria }} · {{ evento.lugar }}</div>
               </td>
-              <td class="text-end text-nowrap">{{ evento.fecha_inicio|date:"d/m/Y H:i" }}</td>
+              <td class="text-end text-nowrap">
+                {{ evento.fecha_inicio|date:"d/m/Y H:i" }}
+                <div class="text-muted small">{{ evento.inscritos }} de {{ evento.cupo }} inscritos</div>
+              </td>
             </tr>
             {% empty %}
             <tr><td class="text-center text-muted py-4">No hay eventos por venir.</td></tr>
@@ -98,7 +101,7 @@
         {% for categoria in categorias %}
         <li class="list-group-item d-flex justify-content-between align-items-center">
           {{ categoria.nombre }}
-          <span class="badge bg-primary-subtle text-primary fs-12">{{ categoria.cantidad }}</span>
+          <span class="badge bg-primary-subtle text-primary font-size-12">{{ categoria.cantidad }}</span>
         </li>
         {% empty %}
         <li class="list-group-item text-muted">Todavía no hay categorías.</li>

@@ -1,0 +1,38 @@
+{% extends "panel/base_panel.html" %}
+
+{% block titulo %}Inscritos{% endblock %}
+{% block encabezado %}Inscritos{% endblock %}
+
+{% block contenido %}
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div>
+        <h4 class="header-title mb-1">{{ evento.titulo }}</h4>
+        <p class="text-muted mb-0">
+          {{ evento.fecha_inicio|date:"d/m/Y H:i" }} · {{ inscripciones|length }} de {{ evento.cupo }} lugares ocupados
+        </p>
+      </div>
+      <a class="btn btn-light" href="{% url 'panel:lista' %}"><i class="bx bx-arrow-back"></i> Volver</a>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr><th>#</th><th>Nombre</th><th>Correo</th><th>Celular</th><th>Fecha de inscripción</th></tr>
+        </thead>
+        <tbody>
+          {% for inscripcion in inscripciones %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td class="fw-semibold">{{ inscripcion.nombre }}</td>
+              <td>{{ inscripcion.correo }}</td>
+              <td>{{ inscripcion.celular|default:"-" }}</td>
+              <td>{{ inscripcion.creado|date:"d/m/Y H:i" }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5" class="text-center text-muted py-4">Todavía nadie se inscribió.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

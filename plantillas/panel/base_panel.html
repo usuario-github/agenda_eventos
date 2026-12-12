@@ -1,58 +1,61 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-bs-theme="light" data-menu-color="dark" data-topbar-color="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block titulo %}Panel{% endblock %} | Panel de la agenda</title>
-  <link rel="shortcut icon" href="{% static 'highdmin/images/favicon.ico' %}">
-  <link href="{% static 'highdmin/css/vendor.min.css' %}" rel="stylesheet">
-  <link href="{% static 'highdmin/css/app.min.css' %}" rel="stylesheet" id="app-style">
-  <link href="{% static 'highdmin/css/icons.min.css' %}" rel="stylesheet">
-  <script src="{% static 'highdmin/js/config.js' %}"></script>
+  <link rel="shortcut icon" href="{% static 'lunoz/images/favicon.ico' %}">
+  <link href="{% static 'lunoz/css/style.min.css' %}" rel="stylesheet">
+  <link href="{% static 'lunoz/css/icons.min.css' %}" rel="stylesheet">
+  <script src="{% static 'lunoz/js/config.js' %}"></script>
 </head>
 <body>
-<div class="wrapper">
+<div class="layout-wrapper">
 
   <!-- Menú lateral -->
-  <div class="sidenav-menu">
-    <a href="{% url 'panel:lista' %}" class="logo">
-      <span class="logo-lg"><span class="fs-20 fw-bold text-reset">Agenda</span></span>
-      <span class="logo-sm"><span class="fs-20 fw-bold text-reset">A</span></span>
-    </a>
-    <button class="button-sm-hover"><i class="ri-circle-line align-middle"></i></button>
-    <button class="button-close-fullsidebar"><i class="ri-close-line align-middle"></i></button>
+  <div class="main-menu">
+    <div class="logo-box">
+      <a href="{% url 'panel:resumen' %}" class="logo-light">
+        <span class="logo-lg font-size-20 fw-bold text-white">Agenda</span>
+        <span class="logo-sm font-size-20 fw-bold text-white">A</span>
+      </a>
+      <a href="{% url 'panel:resumen' %}" class="logo-dark">
+        <span class="logo-lg font-size-20 fw-bold">Agenda</span>
+        <span class="logo-sm font-size-20 fw-bold">A</span>
+      </a>
+    </div>
     <div data-simplebar>
-      <ul class="side-nav">
-        <li class="side-nav-title">Agenda</li>
-        <li class="side-nav-item">
-          <a href="{% url 'panel:resumen' %}" class="side-nav-link">
-            <span class="menu-icon"><i class="ri-dashboard-line"></i></span>
+      <ul class="app-menu">
+        <li class="menu-title">Agenda</li>
+        <li class="menu-item">
+          <a href="{% url 'panel:resumen' %}" class="menu-link">
+            <span class="menu-icon"><i class="bx bx-grid-alt"></i></span>
             <span class="menu-text"> Resumen </span>
           </a>
         </li>
-        <li class="side-nav-item">
-          <a href="{% url 'panel:lista' %}" class="side-nav-link">
-            <span class="menu-icon"><i class="ri-calendar-event-line"></i></span>
+        <li class="menu-item">
+          <a href="{% url 'panel:lista' %}" class="menu-link">
+            <span class="menu-icon"><i class="bx bx-calendar-event"></i></span>
             <span class="menu-text"> Eventos </span>
           </a>
         </li>
-        <li class="side-nav-item">
-          <a href="{% url 'panel:nuevo' %}" class="side-nav-link">
-            <span class="menu-icon"><i class="ri-add-circle-line"></i></span>
+        <li class="menu-item">
+          <a href="{% url 'panel:nuevo' %}" class="menu-link">
+            <span class="menu-icon"><i class="bx bx-plus-circle"></i></span>
             <span class="menu-text"> Nuevo evento </span>
           </a>
         </li>
-        <li class="side-nav-title mt-2">Accesos</li>
-        <li class="side-nav-item">
-          <a href="{% url 'eventos:inicio' %}" class="side-nav-link" target="_blank">
-            <span class="menu-icon"><i class="ri-global-line"></i></span>
+        <li class="menu-title">Accesos</li>
+        <li class="menu-item">
+          <a href="{% url 'eventos:inicio' %}" class="menu-link" target="_blank">
+            <span class="menu-icon"><i class="bx bx-globe"></i></span>
             <span class="menu-text"> Ver el sitio </span>
           </a>
         </li>
-        <li class="side-nav-item">
-          <a href="{% url 'admin:index' %}" class="side-nav-link">
-            <span class="menu-icon"><i class="ri-settings-3-line"></i></span>
+        <li class="menu-item">
+          <a href="{% url 'admin:index' %}" class="menu-link">
+            <span class="menu-icon"><i class="bx bx-cog"></i></span>
             <span class="menu-text"> Admin de Django </span>
           </a>
         </li>
@@ -60,48 +63,51 @@
     </div>
   </div>
 
-  <!-- Barra superior -->
-  <header class="app-topbar">
-    <div class="page-container topbar-menu">
-      <div class="d-flex align-items-center gap-2">
-        <button class="sidenav-toggle-button px-2"><i class="ri-menu-5-line fs-24"></i></button>
-        <h4 class="page-title fs-18 fw-bold mb-0">{% block encabezado %}Panel{% endblock %}</h4>
-      </div>
-      <div class="d-flex align-items-center gap-2">
-        <div class="topbar-item">
-          <button class="topbar-link" id="light-dark-mode" type="button"><i class="ri-moon-line fs-22"></i></button>
+  <div class="page-content">
+
+    <!-- Barra superior -->
+    <div class="navbar-custom">
+      <div class="topbar">
+        <div class="topbar-menu d-flex align-items-center gap-lg-2 gap-1">
+          <button class="button-toggle-menu"><i class="mdi mdi-menu"></i></button>
+          <h4 class="page-title mb-0">{% block encabezado %}Panel{% endblock %}</h4>
         </div>
-        <div class="topbar-item">
-          <span class="fw-semibold d-none d-sm-inline me-2">{{ request.user.get_username }}</span>
-          <form method="post" action="{% url 'admin:logout' %}">
-            {% csrf_token %}
-            <button class="btn btn-sm btn-outline-danger" type="submit"><i class="ri-logout-box-line"></i> Salir</button>
-          </form>
-        </div>
+        <ul class="topbar-menu d-flex align-items-center gap-4">
+          <li class="nav-link" id="theme-mode" role="button" title="Modo claro u oscuro">
+            <i class="bx bx-moon font-size-24"></i>
+          </li>
+          <li class="d-flex align-items-center gap-2">
+            <span class="fw-semibold d-none d-sm-inline">{{ request.user.get_username }}</span>
+            <form method="post" action="{% url 'admin:logout' %}">
+              {% csrf_token %}
+              <button class="btn btn-sm btn-outline-danger" type="submit"><i class="bx bx-log-out"></i> Salir</button>
+            </form>
+          </li>
+        </ul>
       </div>
     </div>
-  </header>
 
-  <!-- Contenido -->
-  <div class="page-content">
-    <div class="page-container">
-      {% for mensaje in messages %}
-        <div class="alert alert-{% if mensaje.tags == 'error' %}danger{% else %}{{ mensaje.tags }}{% endif %} alert-dismissible fade show" role="alert">
-          {{ mensaje }}
-          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
-        </div>
-      {% endfor %}
+    <!-- Contenido -->
+    <div class="px-3">
+      <div class="container-fluid py-3">
+        {% for mensaje in messages %}
+          <div class="alert alert-{% if mensaje.tags == 'error' %}danger{% else %}{{ mensaje.tags }}{% endif %} alert-dismissible fade show" role="alert">
+            {{ mensaje }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+          </div>
+        {% endfor %}
 
-      {% block contenido %}{% endblock %}
+        {% block contenido %}{% endblock %}
+      </div>
     </div>
 
     <footer class="footer">
-      <div class="page-container">Agenda de eventos locales · Curso de Desarrollo Web con Django</div>
+      <div class="container-fluid">Agenda de eventos locales · Curso de Desarrollo Web con Django</div>
     </footer>
   </div>
 </div>
 
-<script src="{% static 'highdmin/js/vendors.min.js' %}"></script>
-<script src="{% static 'highdmin/js/app.js' %}"></script>
+<script src="{% static 'lunoz/js/vendors.min.js' %}"></script>
+<script src="{% static 'lunoz/js/app.min.js' %}"></script>
 </body>
 </html>

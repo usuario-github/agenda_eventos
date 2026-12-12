@@ -10,7 +10,7 @@
       <p class="text-muted">Esta acción no se puede deshacer. También se borrará de la página pública.</p>
       <form method="post">
         {% csrf_token %}
-        <button class="btn btn-danger" type="submit"><i class="ri-delete-bin-line"></i> Sí, eliminar</button>
+        <button class="btn btn-danger" type="submit"><i class="bx bx-trash"></i> Sí, eliminar</button>
         <a class="btn btn-light" href="{% url 'panel:lista' %}">Cancelar</a>
       </form>
     </div>

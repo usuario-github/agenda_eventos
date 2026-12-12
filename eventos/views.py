@@ -1,7 +1,9 @@
-from django.shortcuts import get_object_or_404, render
+from django.contrib import messages
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 
-from .models import Categoria, Evento
+from .forms import InscripcionForm
+from .models import Categoria, Evento, Inscripcion
 
 
 def inicio(request):
@@ -21,7 +23,15 @@ def detalle(request, pk):
     evento = get_object_or_404(
         Evento.objects.select_related("categoria"), pk=pk, publicado=True
     )
-    return render(request, "eventos/detalle.html", {"evento": evento})
+    if request.method == "POST":
+        form = InscripcionForm(request.POST, instance=Inscripcion(evento=evento))
+        if form.is_valid():
+            form.save()
+            messages.success(request, "¡Listo! Tu inscripción quedó registrada.")
+            return redirect("eventos:detalle", pk=evento.pk)
+    else:
+        form = InscripcionForm()
+    return render(request, "eventos/detalle.html", {"evento": evento, "form": form})
 
 
 def categoria(request, pk):

@@ -5,12 +5,16 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 
 from .forms import EventoForm
-from .models import Categoria, Evento
+from .models import Categoria, Evento, Inscripcion
 
 
 @staff_member_required
 def lista(request):
-    eventos = Evento.objects.select_related("categoria").order_by("-fecha_inicio")
+    eventos = (
+        Evento.objects.select_related("categoria")
+        .annotate(inscritos=Count("inscripciones"))
+        .order_by("-fecha_inicio")
+    )
     return render(request, "eventos/panel/lista.html", {"eventos": eventos})
 
 
@@ -45,9 +49,18 @@ def resumen(request):
     contexto = {
         "total": eventos.count(),
         "publicados": eventos.filter(publicado=True).count(),
-        "ocultos": eventos.filter(publicado=False).count(),
+        "inscritos": Inscripcion.objects.count(),
         "por_venir": proximos.count(),
-        "siguientes": proximos.select_related("categoria").order_by("fecha_inicio")[:5],
+        "siguientes": proximos.select_related("categoria")
+        .annotate(inscritos=Count("inscripciones"))
+        .order_by("fecha_inicio")[:5],
         "categorias": Categoria.objects.annotate(cantidad=Count("eventos")).order_by("-cantidad"),
     }
     return render(request, "eventos/panel/resumen.html", contexto)
+
+
+@staff_member_required
+def inscritos(request, pk):
+    evento = get_object_or_404(Evento, pk=pk)
+    contexto = {"evento": evento, "inscripciones": evento.inscripciones.all()}
+    return render(request, "eventos/panel/inscritos.html", contexto)

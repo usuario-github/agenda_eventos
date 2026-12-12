@@ -33,6 +33,12 @@
         </div>
     </nav>
     <main class="container py-5 flex-grow-1">
+        {% for mensaje in messages %}
+            <div class="alert alert-{% if mensaje.tags == 'error' %}danger{% else %}{{ mensaje.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                {{ mensaje }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+        {% endfor %}
         {% block contenido %}{% endblock %}
     </main>
     <footer class="py-4 bg-body-tertiary border-top">

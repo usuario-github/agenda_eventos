@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Evento
+from .models import Evento, Inscripcion
 
 
 class EventoForm(forms.ModelForm):
@@ -27,3 +27,32 @@ class EventoForm(forms.ModelForm):
             "imagen": forms.ClearableFileInput(attrs={"class": "form-control"}),
             "publicado": forms.CheckboxInput(attrs={"class": "form-check-input"}),
         }
+
+
+class InscripcionForm(forms.ModelForm):
+    class Meta:
+        model = Inscripcion
+        fields = ["nombre", "correo", "celular"]
+        labels = {
+            "nombre": "Nombre completo",
+            "correo": "Correo electrónico",
+            "celular": "Celular (opcional)",
+        }
+        widgets = {
+            "nombre": forms.TextInput(attrs={"class": "form-control"}),
+            "correo": forms.EmailInput(attrs={"class": "form-control"}),
+            "celular": forms.TextInput(attrs={"class": "form-control"}),
+        }
+
+    def clean_correo(self):
+        correo = self.cleaned_data["correo"].lower()
+        evento = self.instance.evento
+        if evento.inscripciones.filter(correo=correo).exists():
+            raise forms.ValidationError("Este correo ya está inscrito en el evento.")
+        return correo
+
+    def clean(self):
+        datos = super().clean()
+        if self.instance.evento.lugares_libres == 0:
+            raise forms.ValidationError("Lo sentimos, ya no quedan lugares para este evento.")
+        return datos

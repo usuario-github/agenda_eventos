@@ -25,8 +25,36 @@
                 <ul class="list-group list-group-flush">
                     <li class="list-group-item"><b>Cuándo:</b> {{ evento.fecha_inicio|date:"l j \d\e F \d\e Y, H:i" }}</li>
                     <li class="list-group-item"><b>Dónde:</b> {{ evento.lugar }}</li>
-                    <li class="list-group-item"><b>Cupo:</b> {{ evento.cupo }} personas</li>
+                    <li class="list-group-item">
+                        <b>Lugares libres:</b> {{ evento.lugares_libres }} de {{ evento.cupo }}
+                    </li>
                 </ul>
+            </div>
+
+            <div class="card mt-3" id="inscripcion">
+                <div class="card-body">
+                    <h2 class="h5 mb-3">Inscríbete</h2>
+                    {% for error in form.non_field_errors %}
+                        <div class="alert alert-danger py-2">{{ error }}</div>
+                    {% endfor %}
+                    {% if evento.lugares_libres %}
+                        <form method="post" novalidate>
+                            {% csrf_token %}
+                            {% for campo in form %}
+                                <div class="mb-3">
+                                    <label class="form-label" for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+                                    {{ campo }}
+                                    {% for error in campo.errors %}
+                                        <div class="text-danger small mt-1">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endfor %}
+                            <button type="submit" class="btn btn-success w-100">Inscribirme</button>
+                        </form>
+                    {% else %}
+                        <div class="alert alert-warning mb-0">Cupo lleno. Ya no quedan lugares.</div>
+                    {% endif %}
+                </div>
             </div>
             <a class="btn btn-outline-secondary mt-3" href="{% url 'eventos:inicio' %}">← Volver a la agenda</a>
         </div>
