@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ evento.titulo }}{% endblock %}
+
+{% block contenido %}
+    <nav aria-label="Miga de pan">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'eventos:inicio' %}">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'eventos:categoria' evento.categoria.pk %}">{{ evento.categoria }}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ evento.titulo }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            {% if evento.imagen %}
+                <img src="{{ evento.imagen.url }}" class="img-fluid rounded mb-3" alt="{{ evento.titulo }}">
+            {% endif %}
+            <span class="badge text-bg-success mb-2">{{ evento.categoria }}</span>
+            <h1 class="mb-3">{{ evento.titulo }}</h1>
+            <p class="lead">{{ evento.descripcion|linebreaksbr }}</p>
+        </div>
+        <div class="col-lg-4">
+            <div class="card">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><b>Cuándo:</b> {{ evento.fecha_inicio|date:"l j \d\e F \d\e Y, H:i" }}</li>
+                    <li class="list-group-item"><b>Dónde:</b> {{ evento.lugar }}</li>
+                    <li class="list-group-item"><b>Cupo:</b> {{ evento.cupo }} personas</li>
+                </ul>
+            </div>
+            <a class="btn btn-outline-secondary mt-3" href="{% url 'eventos:inicio' %}">← Volver a la agenda</a>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "panel/base_panel.html" %}
+
+{% block titulo %}{% if evento %}Editar evento{% else %}Nuevo evento{% endif %}{% endblock %}
+{% block encabezado %}{% if evento %}Editar: {{ evento.titulo }}{% else %}Nuevo evento{% endif %}{% endblock %}
+
+{% block contenido %}
+  <div class="card">
+    <div class="card-body">
+      <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        {% for campo in form %}
+          <div class="mb-3">
+            <label class="form-label" for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+            {{ campo }}
+            {% for error in campo.errors %}
+              <div class="text-danger small mt-1">{{ error }}</div>
+            {% endfor %}
+          </div>
+        {% endfor %}
+        <button class="btn btn-primary" type="submit"><i class="ri-save-line"></i> Guardar</button>
+        <a class="btn btn-light" href="{% url 'panel:lista' %}">Cancelar</a>
+      </form>
+    </div>
+  </div>
+{% endblock %}

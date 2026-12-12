@@ -1,0 +1,18 @@
+{% extends "panel/base_panel.html" %}
+
+{% block titulo %}Eliminar evento{% endblock %}
+{% block encabezado %}Eliminar evento{% endblock %}
+
+{% block contenido %}
+  <div class="card border-danger">
+    <div class="card-body">
+      <h4 class="mb-2">¿Eliminar «{{ evento.titulo }}»?</h4>
+      <p class="text-muted">Esta acción no se puede deshacer. También se borrará de la página pública.</p>
+      <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger" type="submit"><i class="ri-delete-bin-line"></i> Sí, eliminar</button>
+        <a class="btn btn-light" href="{% url 'panel:lista' %}">Cancelar</a>
+      </form>
+    </div>
+  </div>
+{% endblock %}

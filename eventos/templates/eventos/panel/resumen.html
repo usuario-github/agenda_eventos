@@ -1,0 +1,110 @@
+{% extends "panel/base_panel.html" %}
+
+{% block titulo %}Resumen{% endblock %}
+{% block encabezado %}Resumen{% endblock %}
+
+{% block contenido %}
+<div class="row row-cols-xxl-4 row-cols-md-2 row-cols-1">
+  <div class="col">
+    <div class="card">
+      <div class="card-body d-flex align-items-center justify-content-between gap-2">
+        <div>
+          <h5 class="text-muted fs-13 fw-bold text-uppercase">Eventos</h5>
+          <h3 class="my-2 fw-bold">{{ total }}</h3>
+          <p class="mb-0 text-muted">En total</p>
+        </div>
+        <div class="avatar-lg flex-shrink-0">
+          <span class="avatar-title bg-primary-subtle text-primary rounded-circle fs-28"><i class="ri-calendar-event-line"></i></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card">
+      <div class="card-body d-flex align-items-center justify-content-between gap-2">
+        <div>
+          <h5 class="text-muted fs-13 fw-bold text-uppercase">Publicados</h5>
+          <h3 class="my-2 fw-bold">{{ publicados }}</h3>
+          <p class="mb-0 text-muted">Visibles en el sitio</p>
+        </div>
+        <div class="avatar-lg flex-shrink-0">
+          <span class="avatar-title bg-success-subtle text-success rounded-circle fs-28"><i class="ri-eye-line"></i></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card">
+      <div class="card-body d-flex align-items-center justify-content-between gap-2">
+        <div>
+          <h5 class="text-muted fs-13 fw-bold text-uppercase">Ocultos</h5>
+          <h3 class="my-2 fw-bold">{{ ocultos }}</h3>
+          <p class="mb-0 text-muted">Borradores</p>
+        </div>
+        <div class="avatar-lg flex-shrink-0">
+          <span class="avatar-title bg-secondary-subtle text-secondary rounded-circle fs-28"><i class="ri-eye-off-line"></i></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card">
+      <div class="card-body d-flex align-items-center justify-content-between gap-2">
+        <div>
+          <h5 class="text-muted fs-13 fw-bold text-uppercase">Por venir</h5>
+          <h3 class="my-2 fw-bold">{{ por_venir }}</h3>
+          <p class="mb-0 text-muted">Desde hoy</p>
+        </div>
+        <div class="avatar-lg flex-shrink-0">
+          <span class="avatar-title bg-warning-subtle text-warning rounded-circle fs-28"><i class="ri-time-line"></i></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="header-title mb-0">Próximos eventos</h4>
+        <a href="{% url 'panel:lista' %}" class="btn btn-sm btn-soft-primary">Ver todos</a>
+      </div>
+      <div class="card-body pt-0 table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <tbody>
+            {% for evento in siguientes %}
+            <tr>
+              <td>
+                <a href="{% url 'panel:editar' evento.pk %}" class="fw-semibold">{{ evento.titulo }}</a>
+                <div class="text-muted small">{{ evento.categoria }} · {{ evento.lugar }}</div>
+              </td>
+              <td class="text-end text-nowrap">{{ evento.fecha_inicio|date:"d/m/Y H:i" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td class="text-center text-muted py-4">No hay eventos por venir.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-header">
+        <h4 class="header-title mb-0">Eventos por categoría</h4>
+      </div>
+      <ul class="list-group list-group-flush">
+        {% for categoria in categorias %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          {{ categoria.nombre }}
+          <span class="badge bg-primary-subtle text-primary fs-12">{{ categoria.cantidad }}</span>
+        </li>
+        {% empty %}
+        <li class="list-group-item text-muted">Todavía no hay categorías.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
